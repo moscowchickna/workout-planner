@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workout Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🏋️ Workout Planner</h1>
+  <div id="userBar" hidden><span id="userEmail"></span> <button id="logoutBtn">Sign out</button></div>
+</header>
+<div id="toast"></div>
+
+<main>
+  <!-- AUTH -->
+  <section id="authView" class="card">
+    <h2 id="authTitle">Sign in</h2>
+    <form id="authForm">
+      <input id="email" type="email" placeholder="Email" required>
+      <input id="password" type="password" placeholder="Password (min 6 characters)" required>
+      <button type="submit" id="authSubmit">Sign in</button>
+    </form>
+    <p id="authMsg" class="error"></p>
+    <p><a href="#" id="toggleAuth">No account? Sign up</a></p>
+  </section>
+
+  <!-- APP -->
+  <section id="appView" hidden>
+    <div class="card">
+      <h2>My routines</h2>
+      <label>Filter by day:
+        <select id="filterDay"></select>
+      </label>
+      <ul id="routineList"></ul>
+    </div>
+
+    <div class="card">
+      <h2 id="formTitle">New routine</h2>
+      <form id="routineForm">
+        <input id="rName" placeholder="Routine name (e.g. Push Day)" maxlength="60" required>
+        <select id="rDay"></select>
+        <div id="exerciseRows"></div>
+        <button type="button" id="addRow">+ Add exercise</button>
+        <button type="submit">Save routine</button>
+        <button type="button" id="cancelEdit" hidden>Cancel edit</button>
+      </form>
+      <datalist id="libList"></datalist>
+    </div>
+
+    <div class="card">
+      <h2>Log a completed session</h2>
+      <form id="sessionForm">
+        <select id="sessRoutine"></select>
+        <input id="sessDate" type="date" required>
+        <div id="sessChecklist"></div>
+        <input id="sessNotes" placeholder="Notes (optional)" maxlength="200">
+        <button type="submit">Save session</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>History (latest 20)</h2>
+      <ul id="historyList"></ul>
+    </div>
+npm install -g firebase-tools
+firebase login
+firebase init hosting     # choose your project; public directory: .  ; single-page app: No
+firebase deploy --only hosting
+    <div class="card" id="adminCard" hidden>
+      <h2>Admin: exercise library</h2>
+      <form id="libForm">
+        <input id="libName" placeholder="Exercise name" maxlength="50" required>
+        <input id="libGroup" placeholder="Muscle group">
+        <button type="submit">Add to library</button>
+      </form>
+      <ul id="libAdminList"></ul>
+    </div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
