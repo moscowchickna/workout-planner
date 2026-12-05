@@ -15,8 +15,8 @@ Stack: HTML/JS, Firebase Auth (email/password), Cloud Firestore (Spark plan).
 4. Serve the folder (VS Code Live Server or `python -m http.server 8000`).
 
 ## Test accounts (dummy)
-- user: test2@example.com / <Test1234 password>
-- admin: test1@example.com / <Test1234 password>
+- user: test2@example.com / Test1234 password
+- admin: test1@example.com / Test1234 password
 
 ## Security
 See firestore.rules. Private data is owner-only; exerciseLibrary is admin-write;
