@@ -1,3 +1,4 @@
+**Live demo:** https://your-app.vercel.app
 # Personal Workout Planner
 Web app for creating workout routines, and logging completed sessions.
 Stack: HTML/JS, Firebase Auth (email/password), Cloud Firestore (Spark plan).
